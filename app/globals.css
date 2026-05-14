@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background: theme(colors.bg);
+    color: theme(colors.ink);
+  }
+
+  body {
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* selection */
+  ::selection {
+    background: theme(colors.accent.soft);
+    color: theme(colors.ink);
+  }
+}
+
+@layer components {
+  /* keyboard chip */
+  .kbd {
+    @apply inline-flex items-center rounded-md border border-line bg-surface px-1.5 py-[2px] text-[11px] font-semibold leading-none text-muted;
+    box-shadow: 0 1px 0 theme(colors.line);
+  }
+
+  /* round checkbox */
+  .check {
+    @apply h-[18px] w-[18px] flex-none rounded-full border-[1.5px] border-[#D8D3C8] transition-all duration-150;
+  }
+  .check:hover {
+    @apply border-ink bg-surface;
+  }
+
+  /* progress bar */
+  .bar {
+    @apply h-1 overflow-hidden rounded-full bg-line2;
+  }
+  .bar > span {
+    @apply block h-full rounded-full;
+  }
+
+  /* horizontal scroll */
+  .scroll-x {
+    scrollbar-width: thin;
+    scrollbar-color: #d8d3c8 transparent;
+  }
+  .scroll-x::-webkit-scrollbar {
+    height: 10px;
+  }
+  .scroll-x::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-x::-webkit-scrollbar-thumb {
+    background: #e2dccf;
+    border-radius: 999px;
+  }
+}
+
+/* Radix Dialog fade — data-state driven */
+.polymath-dialog-overlay[data-state="open"] {
+  animation: dlg-fade-in 180ms ease-out;
+}
+.polymath-dialog-overlay[data-state="closed"] {
+  animation: dlg-fade-out 120ms ease-in;
+}
+.polymath-dialog-content[data-state="open"] {
+  animation: dlg-pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.polymath-dialog-content[data-state="closed"] {
+  animation: dlg-pop-out 140ms ease-in;
+}
+@keyframes dlg-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes dlg-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes dlg-pop-in {
+  from { opacity: 0; transform: translate(-50%, -4px) scale(0.98); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes dlg-pop-out {
+  from { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  to   { opacity: 0; transform: translate(-50%, -4px) scale(0.98); }
+}
+
+/* Context menu fade */
+.polymath-ctxmenu[data-state="open"] {
+  animation: ctxmenu-in 140ms ease-out;
+}
+.polymath-ctxmenu[data-state="closed"] {
+  animation: ctxmenu-out 80ms ease-in;
+}
+@keyframes ctxmenu-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes ctxmenu-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.96); }
+}
+
+/* Toast entry animation */
+.polymath-toast {
+  animation: toast-slide-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes toast-slide-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll-target highlight (goal anchors from /goals) */
+.goal-anchor:target > * {
+  animation: target-pulse 1800ms ease-out 120ms 1;
+}
+@keyframes target-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(216, 90, 48, 0.35); }
+  30%  { box-shadow: 0 0 0 8px rgba(216, 90, 48, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(216, 90, 48, 0); }
+}
+
+/* Right-side Sheet */
+.polymath-sheet-overlay[data-state="open"] {
+  animation: dlg-fade-in 200ms ease-out;
+}
+.polymath-sheet-overlay[data-state="closed"] {
+  animation: dlg-fade-out 160ms ease-in;
+}
+.polymath-sheet-content[data-state="open"] {
+  animation: sheet-slide-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.polymath-sheet-content[data-state="closed"] {
+  animation: sheet-slide-out 180ms ease-in;
+}
+@keyframes sheet-slide-in {
+  from { transform: translateX(16px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes sheet-slide-out {
+  from { transform: translateX(0); opacity: 1; }
+  to   { transform: translateX(16px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .polymath-dialog-overlay,
+  .polymath-dialog-content,
+  .polymath-sheet-overlay,
+  .polymath-sheet-content {
+    animation: none !important;
+  }
+}
